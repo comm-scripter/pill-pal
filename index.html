@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pill Pal — Prescription & Medication Manager" />
+  <title>Pill Pal</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/scanner.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header -->
+    <header class="app-header" role="banner">
+      <h1 class="app-title">Pill Pal</h1>
+      <span id="header-date" class="header-date" aria-live="polite"></span>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="main-content" role="main">
+
+      <!-- HOME SCREEN -->
+      <section id="screen-home" class="screen active" aria-label="Home">
+        <h2 class="screen-title">Today's Overview</h2>
+
+        <div id="refill-alerts" class="alert-banner" role="alert" aria-live="polite"></div>
+
+        <div class="card">
+          <h3 class="card-title">Daily Checklist</h3>
+          <p class="card-subtitle" id="checklist-summary">Loading...</p>
+          <button class="btn btn-primary" onclick="navigate('checklist')">
+            Go to Daily Checklist
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Weekly Pill Organizer</h3>
+          <p class="card-subtitle">Sort your weekly pill box</p>
+          <button class="btn btn-primary" onclick="navigate('organizer')">
+            Open Pill Organizer
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Refill Status</h3>
+          <div id="home-refill-list"></div>
+        </div>
+      </section>
+
+      <!-- PRESCRIPTIONS SCREEN -->
+      <section id="screen-prescriptions" class="screen" aria-label="Prescriptions">
+        <div class="screen-header">
+          <h2 class="screen-title">My Prescriptions</h2>
+          <button class="btn btn-primary" onclick="openAddPrescription()">+ Add New</button>
+        </div>
+        <div id="prescription-list" class="card-list"></div>
+      </section>
+
+      <!-- PRESCRIPTION DETAIL SCREEN -->
+      <section id="screen-rx-detail" class="screen" aria-label="Prescription Detail">
+        <div class="screen-header">
+          <button class="btn btn-secondary btn-back" onclick="navigate('prescriptions')">
+            ← Back
+          </button>
+          <button class="btn btn-danger" id="btn-delete-rx" onclick="deleteCurrentRx()">
+            Delete
+          </button>
+        </div>
+        <div id="rx-detail-content"></div>
+      </section>
+
+      <!-- ADD/EDIT PRESCRIPTION SCREEN -->
+      <section id="screen-rx-form" class="screen" aria-label="Add Prescription">
+        <div class="screen-header">
+          <button class="btn btn-secondary btn-back" onclick="navigate('prescriptions')">
+            ← Back
+          </button>
+          <h2 class="screen-title" id="rx-form-title">Add Prescription</h2>
+        </div>
+        <!-- Scan Button -->
+        <div class="scan-prompt-box">
+          <p class="scan-prompt-text">Have the label handy? Scan it to fill the form automatically.</p>
+          <button type="button" class="btn btn-primary btn-large scan-open-btn" onclick="Scanner.open()">
+            📷 Scan Prescription Label
+          </button>
+        </div>
+
+        <div class="scan-divider"><span>or fill in manually</span></div>
+
+        <form id="rx-form" onsubmit="saveRx(event)" novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-name">Medication Name *</label>
+            <input class="form-input" type="text" id="rx-name" required placeholder="e.g. Lisinopril" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-dosage">Dosage *</label>
+            <input class="form-input" type="text" id="rx-dosage" required placeholder="e.g. 10mg" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Time of Day (check all that apply)</label>
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" name="schedule" value="prebreakfast" /> Pre-Breakfast</label>
+              <label class="checkbox-label"><input type="checkbox" name="schedule" value="morning" /> Morning</label>
+              <label class="checkbox-label"><input type="checkbox" name="schedule" value="lunch" /> Lunch</label>
+              <label class="checkbox-label"><input type="checkbox" name="schedule" value="dinner" /> Dinner</label>
+              <label class="checkbox-label"><input type="checkbox" name="schedule" value="bedtime" /> Bedtime</label>
+              <label class="checkbox-label"><input type="checkbox" name="schedule" value="asneeded" /> As Needed</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-doctor">Prescribing Doctor</label>
+            <input class="form-input" type="text" id="rx-doctor" placeholder="e.g. Dr. Smith" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-pharmacy-name">Pharmacy Name</label>
+            <input class="form-input" type="text" id="rx-pharmacy-name" placeholder="e.g. CVS Pharmacy" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-pharmacy-phone">Pharmacy Phone</label>
+            <input class="form-input" type="tel" id="rx-pharmacy-phone" placeholder="e.g. (555) 123-4567" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-pharmacy-address">Pharmacy Address</label>
+            <input class="form-input" type="text" id="rx-pharmacy-address" placeholder="e.g. 123 Main St" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-pharmacy-hours">Pharmacy Hours</label>
+            <input class="form-input" type="text" id="rx-pharmacy-hours" placeholder="e.g. Mon-Fri 9am-6pm" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-refill-qty">Refill Quantity (pills)</label>
+            <input class="form-input" type="number" id="rx-refill-qty" min="1" placeholder="e.g. 30" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-pills-per-day">Pills Per Day (for refill calc)</label>
+            <input class="form-input" type="number" id="rx-pills-per-day" min="1" placeholder="e.g. 1" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-remaining">Remaining Pill Count</label>
+            <input class="form-input" type="number" id="rx-remaining" min="0" placeholder="e.g. 15" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-last-refill">Last Refill Date</label>
+            <input class="form-input" type="date" id="rx-last-refill" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rx-instructions">Special Instructions</label>
+            <textarea class="form-input form-textarea" id="rx-instructions" placeholder="e.g. Take with food"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary btn-large" type="submit">Save Medication</button>
+            <button class="btn btn-secondary" type="button" onclick="navigate('prescriptions')">Cancel</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- PILL ORGANIZER SCREEN -->
+      <section id="screen-organizer" class="screen" aria-label="Weekly Pill Organizer">
+        <div class="screen-header-row">
+          <h2 class="screen-title">Weekly Pill Organizer</h2>
+          <button class="btn btn-secondary btn-sm" onclick="resetOrganizer()">Reset All</button>
+        </div>
+        <p class="hint-text">Tap "Added" as you place each pill in your organizer.</p>
+        <div id="organizer-day-tabs" class="day-tabs" role="tablist"></div>
+        <div id="organizer-content"></div>
+      </section>
+
+      <!-- DAILY CHECKLIST SCREEN -->
+      <section id="screen-checklist" class="screen" aria-label="Daily Medication Checklist">
+        <div class="screen-header-row">
+          <h2 class="screen-title">Today's Medications</h2>
+          <button class="btn btn-secondary btn-sm" onclick="resetChecklist()">Reset</button>
+        </div>
+        <p class="hint-text">Tap "Taken" after you take each medication.</p>
+        <div id="checklist-content"></div>
+      </section>
+
+      <!-- PHARMACY SCREEN -->
+      <section id="screen-pharmacy" class="screen" aria-label="Pharmacy Quick Access">
+        <h2 class="screen-title">Pharmacy Quick Access</h2>
+        <div id="pharmacy-list"></div>
+        <p id="pharmacy-empty" class="empty-state" style="display:none;">
+          Add a pharmacy via a prescription to see it here.
+        </p>
+      </section>
+
+      <!-- SETTINGS SCREEN -->
+      <section id="screen-settings" class="screen" aria-label="Settings">
+        <h2 class="screen-title">Settings</h2>
+
+        <div class="card">
+          <h3 class="card-title">Data Management</h3>
+          <div class="btn-stack">
+            <button class="btn btn-secondary" onclick="exportData()">Export My Data (JSON)</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">
+              Import Data (JSON)
+            </button>
+            <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)" />
+            <button class="btn btn-danger" onclick="confirmClearAll()">Clear All Data</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Help</h3>
+          <p class="card-subtitle">Learn how to use every feature of Pill Pal.</p>
+          <a href="help.html" target="_blank" rel="noopener" class="btn btn-primary">
+            📖 Open User Guide
+          </a>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">About</h3>
+          <p class="body-text">Pill Pal v1.0 — All data is stored on your device only. Nothing is sent to the internet.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" role="navigation" aria-label="Main Navigation">
+      <button class="nav-btn active" id="nav-home" onclick="navigate('home')" aria-label="Home">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-btn" id="nav-prescriptions" onclick="navigate('prescriptions')" aria-label="Prescriptions">
+        <span class="nav-icon" aria-hidden="true">💊</span>
+        <span class="nav-label">Meds</span>
+      </button>
+      <button class="nav-btn" id="nav-organizer" onclick="navigate('organizer')" aria-label="Pill Organizer">
+        <span class="nav-icon" aria-hidden="true">📦</span>
+        <span class="nav-label">Organizer</span>
+      </button>
+      <button class="nav-btn" id="nav-pharmacy" onclick="navigate('pharmacy')" aria-label="Pharmacy">
+        <span class="nav-icon" aria-hidden="true">🏥</span>
+        <span class="nav-label">Pharmacy</span>
+      </button>
+      <button class="nav-btn" id="nav-settings" onclick="navigate('settings')" aria-label="Settings">
+        <span class="nav-icon" aria-hidden="true">⚙️</span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+
+    <!-- Scan Modal -->
+    <div id="scan-modal" class="scan-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Scan Prescription Label">
+      <div class="scan-modal-box">
+
+        <div class="scan-modal-header">
+          <h3 class="scan-modal-title">Scan Prescription Label</h3>
+          <button class="btn btn-secondary btn-sm" onclick="Scanner.close()" aria-label="Close scanner">✕ Close</button>
+        </div>
+
+        <!-- Step 1: Capture -->
+        <div id="scan-step-capture" class="scan-step">
+          <p class="hint-text">Take a photo of the prescription label or choose an existing image.</p>
+
+          <div id="scan-preview-area" class="scan-preview-area">
+            <div id="scan-placeholder" class="scan-placeholder" aria-label="No image selected">
+              <span class="scan-placeholder-icon" aria-hidden="true">🏷️</span>
+              <span>No image selected yet</span>
+            </div>
+            <img id="scan-img-preview" class="scan-img-preview" alt="Prescription label preview" style="display:none" />
+          </div>
+
+          <div class="scan-capture-actions">
+            <label class="btn btn-primary btn-large scan-file-btn" for="scan-camera-input">
+              📷 Take Photo
+            </label>
+            <input type="file" id="scan-camera-input" accept="image/*" capture="environment"
+              style="display:none" onchange="Scanner.handleFile(event)" />
+
+            <label class="btn btn-secondary scan-file-btn" for="scan-gallery-input">
+              🖼️ Choose Image
+            </label>
+            <input type="file" id="scan-gallery-input" accept="image/*"
+              style="display:none" onchange="Scanner.handleFile(event)" />
+          </div>
+
+          <button id="scan-btn-scan" class="btn btn-success btn-large" onclick="Scanner.runScan()" disabled>
+            🔍 Scan This Image
+          </button>
+        </div>
+
+        <!-- Step 2: Processing -->
+        <div id="scan-step-processing" class="scan-step" style="display:none">
+          <div class="scan-processing-area">
+            <div class="scan-spinner" aria-hidden="true"></div>
+            <p id="scan-status" class="scan-status-text" aria-live="polite">Loading OCR engine...</p>
+            <div class="scan-progress-track" role="progressbar" aria-label="Scan progress">
+              <div id="scan-progress-bar" class="scan-progress-fill"></div>
+            </div>
+            <p class="hint-text" style="margin-top:12px">This may take 10–20 seconds on first use.</p>
+          </div>
+        </div>
+
+        <!-- Step 3: Review -->
+        <div id="scan-step-review" class="scan-step" style="display:none">
+          <p class="hint-text">Review what was found. Empty fields were not detected — you can fill those in manually.</p>
+          <div id="scan-results" class="scan-results"></div>
+          <div class="scan-review-actions">
+            <button class="btn btn-primary btn-large" onclick="Scanner.fillForm()">
+              ✓ Fill Form With These Details
+            </button>
+            <button class="btn btn-secondary" onclick="Scanner.retry()">
+              Try Again
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-box">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-body" class="modal-body"></p>
+        <div class="modal-actions">
+          <button id="modal-confirm" class="btn btn-danger">Confirm</button>
+          <button id="modal-cancel" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/refill.js"></script>
+  <script src="js/prescriptions.js"></script>
+  <script src="js/checklist.js"></script>
+  <script src="js/organizer.js"></script>
+  <script src="js/pharmacy.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

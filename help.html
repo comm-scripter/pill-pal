@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pill Pal — User Guide</title>
+  <style>
+    /* ── Variables ── */
+    :root {
+      --color-bg:           #F7F7F7;
+      --color-surface:      #FFFFFF;
+      --color-text:         #000000;
+      --color-text-muted:   #444444;
+      --color-border:       #333333;
+      --color-primary:      #005BBB;
+      --color-primary-dark: #004494;
+      --color-primary-text: #FFFFFF;
+      --color-danger:       #C62828;
+      --color-success:      #2E7D32;
+      --color-success-bg:   #E8F5E9;
+      --color-secondary-bg: #E8EFF8;
+      --color-caution-bg:   #FFFDE7;
+      --font: "Segoe UI", "San Francisco", "Roboto", system-ui, sans-serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 19px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* ── Header ── */
+    .guide-header {
+      background: var(--color-primary);
+      color: var(--color-primary-text);
+      padding: 28px 24px 24px;
+      margin-bottom: 32px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .guide-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .guide-title { font-size: 26px; font-weight: 700; }
+    .guide-subtitle { font-size: 15px; opacity: 0.88; margin-top: 2px; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      color: #FFFFFF;
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* ── Table of Contents ── */
+    .toc-card {
+      background: var(--color-secondary-bg);
+      border: 2px solid var(--color-primary);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+    }
+    .toc-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--color-primary);
+    }
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+    }
+    .toc-list a {
+      color: var(--color-primary);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toc-list a:hover { text-decoration: underline; }
+    @media (max-width: 520px) {
+      .toc-list { grid-template-columns: 1fr; }
+    }
+
+    /* ── Sections ── */
+    .guide-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-primary);
+      border-bottom: 3px solid var(--color-primary);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .section-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* ── Step Cards ── */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--color-surface);
+      border: 2px solid #DDDDDD;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      background: var(--color-primary);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 700;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body { flex: 1; }
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .step-desc {
+      font-size: 17px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Info Cards ── */
+    .info-card {
+      background: var(--color-surface);
+      border: 2px solid #DDDDDD;
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    .info-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .info-card p, .info-card li {
+      font-size: 17px;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+    .info-card ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+    .info-card li { margin-bottom: 4px; }
+
+    /* ── Notice Boxes ── */
+    .notice {
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      font-size: 17px;
+      line-height: 1.6;
+      border-left: 6px solid;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .notice-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .notice-tip    { background: var(--color-success-bg);  border-color: var(--color-success);  color: #1B5E20; }
+    .notice-info   { background: var(--color-secondary-bg); border-color: var(--color-primary); color: #003580; }
+    .notice-warn   { background: var(--color-caution-bg);  border-color: #F9A825;               color: #4E3500; }
+    .notice-danger { background: #FFEBEE; border-color: var(--color-danger); color: #7B0000; }
+
+    /* ── Color Status Badges ── */
+    .badge-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 17px;
+    }
+    .color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-green  { background: var(--color-success); }
+    .dot-yellow { background: #F9A825; }
+    .dot-red    { background: var(--color-danger); }
+
+    /* ── Nav Quick Reference ── */
+    .nav-ref {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .nav-item {
+      background: var(--color-surface);
+      border: 2px solid #DDDDDD;
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .nav-item-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+    .nav-item-name { font-size: 16px; font-weight: 700; display: block; }
+    .nav-item-desc { font-size: 14px; color: var(--color-text-muted); display: block; margin-top: 2px; }
+
+    /* ── FAQ ── */
+    .faq-item {
+      background: var(--color-surface);
+      border: 2px solid #DDDDDD;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .faq-q {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--color-text);
+    }
+    .faq-a {
+      font-size: 17px;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── Table ── */
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 17px;
+      margin-top: 10px;
+    }
+    .guide-table th {
+      background: var(--color-secondary-bg);
+      color: var(--color-primary);
+      font-weight: 700;
+      padding: 10px 14px;
+      text-align: left;
+      border: 2px solid #CCCCCC;
+    }
+    .guide-table td {
+      padding: 10px 14px;
+      border: 1px solid #DDDDDD;
+      vertical-align: top;
+      line-height: 1.55;
+      color: var(--color-text-muted);
+    }
+    .guide-table tr:nth-child(even) td { background: #FAFAFA; }
+
+    /* ── Footer ── */
+    .guide-footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--color-text-muted);
+      font-size: 15px;
+      border-top: 2px solid #DDDDDD;
+      margin-top: 48px;
+    }
+
+    /* ── Focus ── */
+    :focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* ── Print ── */
+    @media print {
+      .guide-header { position: static; }
+      .back-btn { display: none; }
+      .guide-section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <div>
+        <div class="guide-title">💊 Pill Pal — User Guide</div>
+        <div class="guide-subtitle">Everything you need to manage your medications</div>
+      </div>
+      <a href="index.html" class="back-btn">← Back to App</a>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+
+    <!-- Table of Contents -->
+    <nav class="toc-card" aria-label="Table of contents">
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#getting-started">1. Getting Started</a></li>
+        <li><a href="#navigation">2. Navigation</a></li>
+        <li><a href="#add-medication">3. Adding a Medication</a></li>
+        <li><a href="#scan-label">4. Scanning a Label</a></li>
+        <li><a href="#refill-tracking">5. Refill Tracking</a></li>
+        <li><a href="#daily-checklist">6. Daily Checklist</a></li>
+        <li><a href="#pill-organizer">7. Weekly Pill Organizer</a></li>
+        <li><a href="#pharmacy">8. Pharmacy Access</a></li>
+        <li><a href="#data">9. Backing Up Your Data</a></li>
+        <li><a href="#faq">10. Common Questions</a></li>
+      </ul>
+    </nav>
+
+
+    <!-- 1. Getting Started -->
+    <section class="guide-section" id="getting-started">
+      <h2 class="section-heading">
+        <span class="section-icon">🚀</span> Getting Started
+      </h2>
+
+      <div class="notice notice-info">
+        <span class="notice-icon">ℹ️</span>
+        <div><strong>No sign-up needed.</strong> Pill Pal works entirely on your device. Your information is never sent to the internet and is stored only on this phone or computer.</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">What Pill Pal does</div>
+        <ul>
+          <li>Keeps a list of all your prescription medications in one place</li>
+          <li>Reminds you when a refill is coming up</li>
+          <li>Gives you one-tap access to call your pharmacy</li>
+          <li>Helps you fill your weekly pill organizer</li>
+          <li>Provides a daily checklist so you never forget a dose</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">First steps</div>
+        <div class="step-list">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Open the app</div>
+              <div class="step-desc">Open the <strong>index.html</strong> file in your web browser. Bookmark it or save it to your home screen for quick access.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Add your medications</div>
+              <div class="step-desc">Tap the <strong>Meds</strong> button at the bottom of the screen, then tap <strong>+ Add New</strong>. You can type the information in or scan your prescription label with the camera.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Use the app every day</div>
+              <div class="step-desc">Check the <strong>Home</strong> screen each morning to see refill alerts and your checklist progress. Tap <strong>Taken?</strong> after each dose.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 2. Navigation -->
+    <section class="guide-section" id="navigation">
+      <h2 class="section-heading">
+        <span class="section-icon">🗺️</span> Navigation
+      </h2>
+
+      <p style="font-size:17px; color:var(--color-text-muted); margin-bottom:16px;">
+        The five buttons at the bottom of the screen take you to each part of the app.
+      </p>
+
+      <div class="nav-ref">
+        <div class="nav-item">
+          <span class="nav-item-icon">🏠</span>
+          <span class="nav-item-name">Home</span>
+          <span class="nav-item-desc">Daily overview &amp; refill alerts</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-item-icon">💊</span>
+          <span class="nav-item-name">Meds</span>
+          <span class="nav-item-desc">Your prescription list</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-item-icon">📦</span>
+          <span class="nav-item-name">Organizer</span>
+          <span class="nav-item-desc">Weekly pill organizer</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-item-icon">🏥</span>
+          <span class="nav-item-name">Pharmacy</span>
+          <span class="nav-item-desc">Quick-call &amp; directions</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-item-icon">⚙️</span>
+          <span class="nav-item-name">Settings</span>
+          <span class="nav-item-desc">Backup &amp; restore data</span>
+        </div>
+      </div>
+
+      <div class="notice notice-tip" style="margin-top:18px">
+        <span class="notice-icon">💡</span>
+        <div>The <strong>Daily Checklist</strong> is reached from the Home screen by tapping the <strong>"Go to Daily Checklist"</strong> button.</div>
+      </div>
+    </section>
+
+
+    <!-- 3. Adding a Medication -->
+    <section class="guide-section" id="add-medication">
+      <h2 class="section-heading">
+        <span class="section-icon">💊</span> Adding a Medication
+      </h2>
+
+      <div class="step-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Go to Meds</div>
+            <div class="step-desc">Tap <strong>Meds</strong> (💊) at the bottom of the screen.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Tap + Add New</div>
+            <div class="step-desc">The blue <strong>+ Add New</strong> button is in the top-right corner of the Meds screen.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Fill in the details</div>
+            <div class="step-desc">At minimum, enter the <strong>Medication Name</strong> and <strong>Dosage</strong>. The other fields are optional but recommended for the best experience.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Choose the time of day</div>
+            <div class="step-desc">Tick all the times you take this medication: <strong>Pre-Breakfast, Morning, Lunch, Dinner, Bedtime,</strong> or <strong>As Needed</strong>. These control your daily checklist and weekly organizer.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-title">Tap Save Medication</div>
+            <div class="step-desc">Your medication is saved to your device and will appear in all areas of the app immediately.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-top:20px">
+        <div class="info-card-title">📋 Field Reference</div>
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>What to enter</th>
+              <th>Used for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Medication Name</strong></td><td>e.g. Lisinopril</td><td>Required. Shown everywhere.</td></tr>
+            <tr><td><strong>Dosage</strong></td><td>e.g. 10mg</td><td>Required. Shown on checklist &amp; organizer.</td></tr>
+            <tr><td><strong>Time of Day</strong></td><td>Check all that apply</td><td>Determines when pill appears in checklist and organizer.</td></tr>
+            <tr><td><strong>Prescribing Doctor</strong></td><td>e.g. Dr. Smith</td><td>Shown on the detail screen.</td></tr>
+            <tr><td><strong>Pharmacy Name / Phone / Address</strong></td><td>Your pharmacy's info</td><td>Powers the Pharmacy screen and "Call Pharmacy" button.</td></tr>
+            <tr><td><strong>Refill Quantity</strong></td><td>e.g. 30</td><td>How many pills in one refill. Used to calculate days remaining.</td></tr>
+            <tr><td><strong>Pills Per Day</strong></td><td>e.g. 1 or 2</td><td>Used with refill quantity to calculate days remaining.</td></tr>
+            <tr><td><strong>Remaining Count</strong></td><td>e.g. 15</td><td>Optional. Overrides the estimate if you count your pills manually.</td></tr>
+            <tr><td><strong>Last Refill Date</strong></td><td>Pick a date</td><td>Used to estimate days remaining when no pill count is set.</td></tr>
+            <tr><td><strong>Special Instructions</strong></td><td>e.g. Take with food</td><td>Shown on the detail screen as a reminder.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-card" style="margin-top:14px">
+        <div class="info-card-title">✏️ Editing or Deleting a Medication</div>
+        <ul>
+          <li>Tap any medication card on the Meds screen to open its detail view.</li>
+          <li>Tap <strong>Edit This Medication</strong> to change any field.</li>
+          <li>Tap the red <strong>Delete</strong> button in the top-right corner of the detail view to remove it permanently.</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- 4. Scanning a Label -->
+    <section class="guide-section" id="scan-label">
+      <h2 class="section-heading">
+        <span class="section-icon">📷</span> Scanning a Prescription Label
+      </h2>
+
+      <p style="font-size:17px; color:var(--color-text-muted); margin-bottom:16px;">
+        Instead of typing everything by hand, you can photograph your prescription bottle label and the app will read the information automatically.
+      </p>
+
+      <div class="notice notice-warn">
+        <span class="notice-icon">⚠️</span>
+        <div><strong>Internet required once.</strong> The first time you use the scanner, it downloads the OCR (text-reading) engine — about 10 MB. After that, it works offline. Make sure you have Wi-Fi or mobile data the first time.</div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Open Add Medication</div>
+            <div class="step-desc">Go to <strong>Meds → + Add New</strong>. The scan button is at the top of the form.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Tap "📷 Scan Prescription Label"</div>
+            <div class="step-desc">The scan panel will open.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Take a photo or choose an image</div>
+            <div class="step-desc">Tap <strong>Take Photo</strong> to use your camera. On a computer, use <strong>Choose Image</strong> to select a photo file. For best results, lay the bottle flat and hold the camera directly above the label in good lighting.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Tap "🔍 Scan This Image"</div>
+            <div class="step-desc">The app will read the label. This usually takes 10–20 seconds. A progress bar shows the status.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-title">Review what was found</div>
+            <div class="step-desc">The app shows all detected fields. Fields that could not be read will say "Not detected" — you can fill those in manually after closing the scanner.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <div class="step-title">Tap "✓ Fill Form With These Details"</div>
+            <div class="step-desc">The form fields are filled in automatically. Always check the form before saving — OCR is not perfect, especially on curved bottle labels.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-top:20px">
+        <div class="info-card-title">📸 Tips for a Better Scan</div>
+        <ul>
+          <li>Use bright, even lighting — avoid shadows or glare</li>
+          <li>Lay the bottle on its side on a flat surface so the label is flat</li>
+          <li>Hold the phone directly above the label, not at an angle</li>
+          <li>Keep the camera steady and let it focus before tapping Take Photo</li>
+          <li>If the bottle is small, zoom in so the label fills the frame</li>
+          <li>If the first scan misses fields, tap <strong>Try Again</strong> and retake the photo</li>
+        </ul>
+      </div>
+
+      <div class="notice notice-info">
+        <span class="notice-icon">ℹ️</span>
+        <div>The scanner can detect the medication name, dosage, instructions, doctor name, pharmacy name, phone number, address, quantity, and time-of-day schedule. Always double-check the results before saving.</div>
+      </div>
+    </section>
+
+
+    <!-- 5. Refill Tracking -->
+    <section class="guide-section" id="refill-tracking">
+      <h2 class="section-heading">
+        <span class="section-icon">🔄</span> Refill Tracking
+      </h2>
+
+      <p style="font-size:17px; color:var(--color-text-muted); margin-bottom:16px;">
+        Pill Pal estimates how many days of medication you have left and warns you before you run out.
+      </p>
+
+      <div class="info-card">
+        <div class="info-card-title">Color-coded status</div>
+        <div class="badge-row">
+          <div class="badge-item"><div class="color-dot dot-green"></div> <strong>Green</strong> — More than 10 days remaining. You are well stocked.</div>
+          <div class="badge-item"><div class="color-dot dot-yellow"></div> <strong>Yellow</strong> — 5 to 10 days remaining. Time to call for a refill soon.</div>
+          <div class="badge-item"><div class="color-dot dot-red"></div> <strong>Red</strong> — Fewer than 5 days remaining. Call your pharmacy today.</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">How the days remaining is calculated</div>
+        <ul>
+          <li>If you entered a <strong>Remaining Pill Count</strong>, the app divides that number by <strong>Pills Per Day</strong>.</li>
+          <li>If you did not enter a remaining count, the app estimates from your <strong>Last Refill Date</strong> and <strong>Refill Quantity</strong>.</li>
+          <li>If none of that information is entered, the bar will not show a count — enter refill details for best results.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">Where to see refill status</div>
+        <ul>
+          <li><strong>Home screen</strong> — A colored bar for every medication, sorted by urgency. Red/yellow medications also appear as alert banners at the top.</li>
+          <li><strong>Meds screen</strong> — Each medication card shows its colored refill bar.</li>
+          <li><strong>Medication detail screen</strong> — Shows the bar plus the estimated depletion date.</li>
+        </ul>
+      </div>
+
+      <div class="notice notice-tip">
+        <span class="notice-icon">💡</span>
+        <div>After you pick up a refill, open that medication's detail screen, tap <strong>Edit This Medication</strong>, and update the <strong>Last Refill Date</strong> and <strong>Remaining Pill Count</strong>. This keeps the estimate accurate.</div>
+      </div>
+    </section>
+
+
+    <!-- 6. Daily Checklist -->
+    <section class="guide-section" id="daily-checklist">
+      <h2 class="section-heading">
+        <span class="section-icon">✅</span> Daily Medication Checklist
+      </h2>
+
+      <p style="font-size:17px; color:var(--color-text-muted); margin-bottom:16px;">
+        The Daily Checklist helps you confirm you have taken every dose. It resets automatically at midnight each day.
+      </p>
+
+      <div class="step-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Open the checklist</div>
+            <div class="step-desc">From the <strong>Home</strong> screen, tap <strong>Go to Daily Checklist</strong>.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Find your time slot</div>
+            <div class="step-desc">Medications are grouped by time: <strong>Pre-Breakfast, Morning, Lunch, Dinner, Bedtime,</strong> and <strong>As Needed</strong>. Only times that have medications assigned to them are shown.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Tap "Taken?" after each dose</div>
+            <div class="step-desc">The button turns green and shows a checkmark (✓). Tap it again to undo if you marked it by mistake.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Slot turns green when complete</div>
+            <div class="step-desc">When all medications in a time slot are marked Taken, the entire slot turns green so you can see at a glance what is done.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-top:20px">
+        <div class="info-card-title">🔁 Automatic daily reset</div>
+        <p>At midnight, all "Taken" marks are cleared automatically so the checklist is fresh for the next day. You do not need to do anything.</p>
+      </div>
+
+      <div class="notice notice-tip">
+        <span class="notice-icon">💡</span>
+        <div>The <strong>Home screen</strong> shows a summary line like "3 of 5 medications taken today" so you can check your progress without opening the checklist.</div>
+      </div>
+    </section>
+
+
+    <!-- 7. Weekly Pill Organizer -->
+    <section class="guide-section" id="pill-organizer">
+      <h2 class="section-heading">
+        <span class="section-icon">📦</span> Weekly Pill Organizer
+      </h2>
+
+      <p style="font-size:17px; color:var(--color-text-muted); margin-bottom:16px;">
+        Use this when filling your weekly pill box. Work through each day and each time slot, tapping <strong>Added?</strong> as you place each pill in the correct compartment.
+      </p>
+
+      <div class="step-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Open the Organizer</div>
+            <div class="step-desc">Tap <strong>Organizer</strong> (📦) at the bottom of the screen.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Select the day</div>
+            <div class="step-desc">Tap a day tab at the top — Sun, Mon, Tue, etc. Today's day has a star (*) next to it. Slide the tabs left or right if they don't all fit on screen.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Work through each time slot</div>
+            <div class="step-desc">For each slot (Pre-Breakfast, Morning, Lunch, Dinner, Bedtime), tap <strong>Added?</strong> next to each pill as you place it in the organizer.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Slot and tab turn green when complete</div>
+            <div class="step-desc">When every pill in a slot is confirmed, the slot turns green. When all slots for a day are done, the day tab turns green so you can track your progress across the week.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-top:20px">
+        <div class="info-card-title">🔁 Automatic weekly reset</div>
+        <p>The organizer resets automatically at the start of each new week (Sunday). All "Added" marks are cleared so you can fill a fresh organizer.</p>
+      </div>
+
+      <div class="notice notice-tip">
+        <span class="notice-icon">💡</span>
+        <div>Tap <strong>Reset All</strong> in the top-right corner if you need to clear the organizer early — for example, if you want to re-sort it mid-week.</div>
+      </div>
+    </section>
+
+
+    <!-- 8. Pharmacy Quick Access -->
+    <section class="guide-section" id="pharmacy">
+      <h2 class="section-heading">
+        <span class="section-icon">🏥</span> Pharmacy Quick Access
+      </h2>
+
+      <p style="font-size:17px; color:var(--color-text-muted); margin-bottom:16px;">
+        The Pharmacy screen shows all pharmacies from your prescriptions in one place, so you can call or get directions without searching.
+      </p>
+
+      <div class="info-card">
+        <div class="info-card-title">What you can do</div>
+        <ul>
+          <li><strong>📞 Call Pharmacy</strong> — Tapping this dials the pharmacy phone number directly.</li>
+          <li><strong>🗺️ Directions</strong> — Opens your device's maps app with the pharmacy address.</li>
+          <li>The pharmacy's name, address, phone, and hours are shown in large text.</li>
+          <li>The medications filled at that pharmacy are listed below its details.</li>
+        </ul>
+      </div>
+
+      <div class="notice notice-info">
+        <span class="notice-icon">ℹ️</span>
+        <div>Pharmacy details come from your prescriptions. To add or update a pharmacy, edit any prescription that uses that pharmacy (tap the medication card on the Meds screen, then <strong>Edit This Medication</strong>).</div>
+      </div>
+
+      <div class="notice notice-tip">
+        <span class="notice-icon">💡</span>
+        <div>If you use multiple pharmacies, each one appears as a separate card. Pharmacies are matched by name and phone number, so duplicates are combined automatically.</div>
+      </div>
+    </section>
+
+
+    <!-- 9. Backing Up Your Data -->
+    <section class="guide-section" id="data">
+      <h2 class="section-heading">
+        <span class="section-icon">💾</span> Backing Up Your Data
+      </h2>
+
+      <p style="font-size:17px; color:var(--color-text-muted); margin-bottom:16px;">
+        Your data is stored only on your device. We recommend exporting a backup regularly so you don't lose your medications list if you clear your browser or change devices.
+      </p>
+
+      <div class="info-card">
+        <div class="info-card-title">How to export (back up) your data</div>
+        <div class="step-list">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Go to Settings</div>
+              <div class="step-desc">Tap <strong>Settings</strong> (⚙️) at the bottom of the screen.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Tap "Export My Data (JSON)"</div>
+              <div class="step-desc">A file called <strong>pillpal-backup-YYYY-MM-DD.json</strong> will be downloaded to your device. Save it somewhere safe — your Documents folder, email it to yourself, or copy it to a USB drive.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-top:14px">
+        <div class="info-card-title">How to import (restore) your data</div>
+        <div class="step-list">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Go to Settings</div>
+              <div class="step-desc">Tap <strong>Settings</strong> (⚙️).</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Tap "Import Data (JSON)"</div>
+              <div class="step-desc">Choose the backup file you saved earlier. Your medications and settings will be restored immediately.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice notice-danger">
+        <span class="notice-icon">⛔</span>
+        <div><strong>Clear All Data</strong> in Settings permanently deletes everything on this device. There is a confirmation step, but once confirmed it cannot be undone. Always export a backup before clearing.</div>
+      </div>
+    </section>
+
+
+    <!-- 10. FAQ -->
+    <section class="guide-section" id="faq">
+      <h2 class="section-heading">
+        <span class="section-icon">❓</span> Common Questions
+      </h2>
+
+      <div class="faq-item">
+        <div class="faq-q">Does the app send my data anywhere?</div>
+        <div class="faq-a">No. All your medication information is stored only on your device using your browser's local storage. Nothing is sent to the internet. The only exception is the OCR engine used for label scanning, which is downloaded once from a public CDN (jsDelivr) and then cached.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">I cleared my browser history and lost my medications. Can I get them back?</div>
+        <div class="faq-a">Clearing browser history or "clear site data" will erase the app's data. This is why it is important to export a backup from Settings regularly. If you have a backup file, go to Settings → Import Data to restore it.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">The scanner did not pick up all the information from the label. What should I do?</div>
+        <div class="faq-a">OCR works best with a flat, well-lit label and a sharp photo. Try retaking the photo closer to the label with better lighting. After the scan, you can manually fill in any fields that were missed before saving.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Can I use the app on my phone and computer?</div>
+        <div class="faq-a">Yes, but data is stored separately on each device. To share your medications between devices, export a backup on one device and import it on the other. Changes on one device are not automatically synced to another.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">My checklist did not reset overnight. What happened?</div>
+        <div class="faq-a">The checklist resets when you open the app on a new day. If the app was open all night without being refreshed, tap <strong>Reset</strong> at the top of the checklist screen to clear it manually.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How do I add a medication I take "as needed"?</div>
+        <div class="faq-a">When adding the medication, check only the <strong>As Needed</strong> box under "Time of Day." It will appear in its own section in the checklist and organizer, separate from scheduled doses.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Can I add more than one pharmacy?</div>
+        <div class="faq-a">Yes. Each prescription can have its own pharmacy. The Pharmacy screen automatically lists all unique pharmacies found across your prescriptions. There is no separate place to manage pharmacies — they are always linked to a prescription.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">The refill bar is not showing a count for one of my medications.</div>
+        <div class="faq-a">The refill calculation requires either a <strong>Remaining Pill Count</strong> or both a <strong>Last Refill Date</strong> and <strong>Refill Quantity</strong>. Open that medication and tap <strong>Edit This Medication</strong> to add those details.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How do I add the app to my phone's home screen?</div>
+        <div class="faq-a">
+          On iPhone (Safari): Tap the Share button at the bottom of the screen, then tap <strong>Add to Home Screen</strong>.<br><br>
+          On Android (Chrome): Tap the three-dot menu in the top-right corner, then tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="guide-footer">
+      <p>Pill Pal v1.0 &nbsp;|&nbsp; All data stored on your device only &nbsp;|&nbsp; Nothing sent to the internet</p>
+      <p style="margin-top:8px"><a href="index.html" style="color:var(--color-primary); font-weight:700;">← Return to Pill Pal</a></p>
+    </footer>
+
+  </div><!-- end .page-wrap -->
+
+</body>
+</html>

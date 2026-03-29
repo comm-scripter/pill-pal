@@ -1,0 +1,485 @@
+/* ============================================================
+   PILL PAL — COMPONENTS.CSS
+   Buttons, Cards, Forms, Modals, Toast, Nav, Slots
+   ============================================================ */
+
+/* ── Buttons ────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 12px 20px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  line-height: 1.2;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  border-color: var(--color-primary);
+}
+.btn-primary:hover { background: var(--color-primary-dark); }
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.btn-secondary:hover { background: var(--color-secondary-bg); }
+
+.btn-danger {
+  background: var(--color-danger);
+  color: var(--color-danger-text);
+  border-color: var(--color-danger);
+}
+.btn-danger:hover { background: var(--color-danger-dark); }
+
+.btn-success {
+  background: var(--color-success);
+  color: #FFFFFF;
+  border-color: var(--color-success);
+}
+
+.btn-large {
+  font-size: var(--font-size-lg);
+  min-height: 56px;
+  padding: 14px 24px;
+  width: 100%;
+}
+
+.btn-sm {
+  font-size: var(--font-size-sm);
+  min-height: 38px;
+  padding: 7px 14px;
+}
+
+.btn-block { width: 100%; }
+
+.btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ── Cards ──────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+}
+
+.card-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+.card-meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Prescription Card — tappable */
+.rx-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.rx-card:hover, .rx-card:focus { border-color: var(--color-primary); box-shadow: var(--shadow-md); }
+
+.rx-card-name {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.rx-card-dosage {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.rx-card-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.schedule-tag {
+  background: var(--color-secondary-bg);
+  color: var(--color-primary);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* ── Forms ──────────────────────────────────────── */
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-label {
+  display: block;
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+}
+
+.form-input {
+  width: 100%;
+  padding: 13px 16px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  line-height: var(--line-height);
+  transition: border-color 0.15s;
+}
+.form-input:focus { border-color: var(--color-primary); outline: none; }
+.form-input::placeholder { color: #888888; }
+
+.form-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  padding: 10px 14px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition: background 0.1s;
+}
+.checkbox-label:hover { background: var(--color-secondary-bg); }
+.checkbox-label input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* ── Alert Banner ───────────────────────────────── */
+.alert-banner {
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+}
+.alert-banner:empty { display: none; }
+
+.alert-item {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border-left: 6px solid;
+}
+.alert-item.red    { background: #FFEBEE; border-color: var(--color-danger); color: #7B0000; }
+.alert-item.yellow { background: var(--color-caution-bg); border-color: var(--color-caution); color: #7A5900; }
+
+/* ── Pill Organizer / Checklist Slots ───────────── */
+.time-slot {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+}
+.time-slot.complete {
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-secondary-bg);
+  border-bottom: 2px solid var(--color-border);
+}
+.time-slot.complete .slot-header {
+  background: var(--color-success-bg);
+  border-bottom-color: var(--color-success);
+}
+
+.slot-name {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.slot-complete-badge {
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+  font-weight: 700;
+  display: none;
+}
+.time-slot.complete .slot-complete-badge { display: block; }
+
+.slot-pill-list {
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.slot-empty {
+  padding: var(--space-md) var(--space-lg);
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: var(--font-size-sm);
+}
+
+.pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid #EEEEEE;
+}
+.pill-row:last-child { border-bottom: none; }
+
+.pill-info {
+  flex: 1;
+  min-width: 0;
+}
+.pill-name {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  display: block;
+}
+.pill-dosage {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.pill-btn {
+  flex-shrink: 0;
+  min-width: 90px;
+}
+.pill-btn.done {
+  background: var(--color-success);
+  color: #FFFFFF;
+  border-color: var(--color-success);
+}
+
+/* ── Day Tabs (Organizer) ───────────────────────── */
+.day-tabs {
+  display: flex;
+  gap: var(--space-xs);
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  scrollbar-width: none;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+
+.day-tab {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s;
+}
+.day-tab.active {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+.day-tab.done {
+  background: var(--color-success);
+  color: #FFFFFF;
+  border-color: var(--color-success);
+}
+
+/* ── Pharmacy Card ──────────────────────────────── */
+.pharmacy-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+.pharmacy-name {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+.pharmacy-info-row {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+}
+.pharmacy-info-row span { font-weight: 700; }
+.pharmacy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* ── Rx Detail ──────────────────────────────────── */
+.rx-detail-section {
+  margin-bottom: var(--space-lg);
+}
+.rx-detail-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+.rx-detail-value {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ── Modal ──────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-box {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  max-width: 440px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+}
+.modal-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+.modal-body {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xl);
+  line-height: var(--line-height);
+}
+.modal-actions {
+  display: flex;
+  gap: var(--space-md);
+}
+.modal-actions .btn { flex: 1; }
+
+/* ── Toast ──────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #222222;
+  color: #FFFFFF;
+  padding: 14px 24px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  z-index: 900;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  white-space: nowrap;
+  max-width: calc(100vw - 48px);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Empty State ────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: var(--space-xxl) var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height);
+}
+
+/* ── Hint Text ──────────────────────────────────── */
+.hint-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}

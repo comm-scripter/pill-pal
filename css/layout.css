@@ -1,0 +1,191 @@
+/* ============================================================
+   PILL PAL — LAYOUT.CSS
+   App shell, header, nav, screens, responsive grid
+   ============================================================ */
+
+/* ── App Shell ──────────────────────────────────── */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ── Header ─────────────────────────────────────── */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-lg);
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.header-date {
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
+}
+
+/* ── Main Content ───────────────────────────────── */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-lg);
+  padding-bottom: calc(var(--nav-height) + var(--space-lg));
+}
+
+/* ── Screens ────────────────────────────────────── */
+.screen {
+  display: none;
+  animation: fadeIn 0.15s ease;
+}
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.screen-title {
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+  margin-bottom: var(--space-lg);
+  color: var(--color-text);
+}
+
+.screen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+  gap: var(--space-md);
+}
+
+.screen-header .screen-title {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.screen-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+  gap: var(--space-md);
+}
+
+.screen-header-row .screen-title {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+/* ── Bottom Navigation ──────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: var(--color-surface);
+  border-top: 2px solid var(--color-border);
+  display: flex;
+  align-items: stretch;
+  z-index: 200;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+}
+
+.nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-family: var(--font-family);
+  padding: 6px 4px;
+  transition: color 0.15s, background 0.15s;
+  border-radius: 0;
+  min-height: 48px;
+}
+.nav-btn:hover { background: var(--color-secondary-bg); }
+.nav-btn.active { color: var(--color-primary); }
+
+.nav-icon { font-size: 22px; line-height: 1; }
+.nav-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ── Tablet / Desktop Layout ────────────────────── */
+@media (min-width: 640px) {
+  .card-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .rx-card { height: 100%; }
+
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 var(--space-lg);
+  }
+
+  .pharmacy-actions { flex-wrap: nowrap; }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --font-size-base: 20px;
+    --font-size-sm: 17px;
+  }
+
+  .main-content {
+    padding: var(--space-xl);
+    padding-bottom: calc(var(--nav-height) + var(--space-xl));
+  }
+
+  .modal-actions { flex-direction: row; }
+}
+
+@media (min-width: 900px) {
+  /* Fix nav to app container */
+  .bottom-nav {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+  }
+
+  #app {
+    box-shadow: var(--shadow-md);
+    border-left: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+  }
+}
+
+/* ── Print ──────────────────────────────────────── */
+@media print {
+  .bottom-nav, .app-header, .btn { display: none !important; }
+  .screen { display: block !important; }
+  .main-content { padding-bottom: 0; }
+}
